@@ -23,24 +23,22 @@ pnpm lint
 
 | What | Where |
 |---|---|
-| All text, phone, WhatsApp, email, rooms, distances, FAQs | `src/content/site.ts` |
-| Call / WhatsApp / email links | `src/lib/contact.ts` |
+| All text: details, headings, button labels, menu, photos, video tour, distances, FAQs, search snippet | `src/content/site.ts` |
+| Call / WhatsApp links | `src/lib/contact.ts` |
 | Colours, fonts, radius, animation tokens | `src/app/globals.css` |
 | Page sections, in order | `src/app/page.tsx` and `src/components/` |
 | Images | `public/images/` |
 | Fonts | `src/app/fonts/` |
 
-## Before going live
+## Status
 
-Everything marked `TODO` in `src/content/site.ts` is a placeholder:
+Live at https://bhowali-hotel.vercel.app (`launched: true` in `site.ts`, so search engines may list it).
 
-1. Email, the guest house's own Google Maps link, and the website address.
-2. The amenities list: it only has what the photos show. Confirm each item and add the rest (parking, meals).
-3. Distances: they are approximate, measured from Bhowali town. Re-check from the guest house.
-4. The Ghorakhal temple image is still an illustration with a "Placeholder image" tag. Replace
-   `public/images/ghorakhal-temple.jpg` with a photo you are allowed to use.
-5. Room types and prices are deliberately not listed: guests confirm those by phone or WhatsApp.
-6. Set `launched: true` in `site.ts`. Until then the site tells search engines not to list it.
+- Distances are road distances from the guest house's map pin, kept in the `km` object at the top of `site.ts`.
+  Change a number there and the hero, temples, FAQs, "Getting here" and the search snippet all follow.
+  Ghorakhal (5 km) is approximate.
+- Room types and prices are deliberately not listed: guests call to confirm.
+- After deploying, add the site in Google Search Console and submit `/sitemap.xml`.
 
 ## Adding photos
 
@@ -60,19 +58,15 @@ credit: { text: "Photo: Author name, CC BY-SA 4.0", href: "https://commons.wikim
 
 The credit then appears under the photo. For your own photos leave `credit: null`.
 
-## Adding room videos
+## The video tour
 
-In `src/content/site.ts`, add an entry to `photos` whose `media` is a video:
+The video has its own section below the photos (`src/components/video-tour.tsx`), not inside the photo slider.
+Its text and file paths are in `videoTour` in `src/content/site.ts`; the file is `public/videos/walkthrough.mp4`
+and its poster frame is `public/images/walkthrough-poster.jpg`.
 
-```ts
-{
-  caption: "Room walk-through",
-  media: { type: "video", src: "/videos/room.mp4", poster: "/images/room-circles.jpg", alt: "Walk-through of a guest room" },
-},
-```
-
-Put the file in `public/videos/`. `src/components/photo-slider.tsx` already plays it, and the slider stops changing while a video plays.
-Keep videos short and compressed (H.264 MP4, 720p, a few MB): most visitors are on mobile data in the hills.
+To swap the video, replace the file (same name) or change `src` and `poster`. The frame is portrait (9:16),
+which suits videos filmed on a phone. Keep videos compressed (H.264 MP4, a few MB): most visitors are on mobile
+data in the hills. The video downloads only when a guest taps play.
 
 ## Design notes
 

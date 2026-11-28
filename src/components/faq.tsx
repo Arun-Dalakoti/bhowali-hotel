@@ -5,7 +5,7 @@ export function Faq() {
   return (
     <section id="questions" className="bg-paper py-20 md:py-28">
       <div className="shell grid gap-10 md:grid-cols-[1fr_1.6fr] md:gap-16">
-        <h2 className="font-display font-semibold tracking-tight text-4xl md:text-5xl">Questions guests ask</h2>
+        <h2 className="font-display font-semibold tracking-tight text-4xl md:text-5xl">{site.sections.faq.title}</h2>
 
         <div>
           {site.faqs.map((item) => (

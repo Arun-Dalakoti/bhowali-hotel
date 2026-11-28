@@ -9,6 +9,7 @@ import { MobileActionBar } from "@/components/mobile-action-bar";
 import { Rooms } from "@/components/rooms";
 import { ScrollFlag } from "@/components/scroll-flag";
 import { Temples } from "@/components/temples";
+import { VideoTour } from "@/components/video-tour";
 import { site } from "@/content/site";
 
 // Structured data: helps search engines show the guest house's name, phone and location.
@@ -18,15 +19,16 @@ const jsonLd = {
   name: site.name,
   url: site.url,
   telephone: site.phone.e164,
-  email: site.email,
   image: `${site.url}/images/og.jpg`,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address,
     addressLocality: site.town,
-    addressRegion: "Uttarakhand",
+    addressRegion: site.region,
     addressCountry: "IN",
   },
+  geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
+  hasMap: site.mapsUrl,
 };
 
 export default function Home() {
@@ -37,6 +39,7 @@ export default function Home() {
       <main>
         <Hero />
         <Rooms />
+        <VideoTour />
         <Temples />
         <Amenities />
         <GettingHere />

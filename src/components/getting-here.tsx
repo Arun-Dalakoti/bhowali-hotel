@@ -5,11 +5,8 @@ export function GettingHere() {
   return (
     <section id="location" className="shell grid gap-12 py-20 md:grid-cols-2 md:gap-16 md:py-28">
       <div>
-        <h2 className="font-display font-semibold tracking-tight text-4xl md:text-5xl">Getting here</h2>
-        <p className="mt-5 max-w-[50ch] text-lg text-stone">
-          Bhowali is where the hill roads meet: the routes to Nainital, Bhimtal, Almora and Ramgarh all pass through
-          the town. That makes it a practical base for Kainchi Dham and the Ghorakhal temple.
-        </p>
+        <h2 className="font-display font-semibold tracking-tight text-4xl md:text-5xl">{site.sections.gettingHere.title}</h2>
+        <p className="mt-5 max-w-[50ch] text-lg text-stone">{site.sections.gettingHere.lead}</p>
 
         <address className="mt-8 flex items-start gap-3 not-italic">
           <MapPinIcon className="mt-1 size-5 shrink-0 text-brass-600" />
@@ -27,7 +24,7 @@ export function GettingHere() {
           className="mt-6 inline-flex h-12 items-center rounded-pill border border-pine-700 px-5 font-semibold text-pine-800
                      transition-colors hover:bg-pine-800 hover:text-white"
         >
-          Open in Google Maps
+          {site.buttons.maps}
         </a>
       </div>
 
@@ -40,7 +37,7 @@ export function GettingHere() {
             </div>
           ))}
         </dl>
-        <p className="mt-4 text-[0.95rem] text-stone">Approximate road distances from Bhowali.</p>
+        <p className="mt-4 text-[0.95rem] text-stone">{site.sections.gettingHere.distancesNote}</p>
       </div>
     </section>
   );

@@ -21,9 +21,7 @@ const muktaDevanagari = localFont({
   weight: "600",
 });
 
-const title = `${site.name}, ${site.town}: rooms near Kainchi Dham and Ghorakhal temple`;
-const description =
-  "Guest house rooms in Malli Bazar, Bhowali, about 9 km from Kainchi Dham (Neem Karoli Baba ashram) and 3 km from the Ghorakhal Golu Devta temple. Call or WhatsApp to book.";
+const { title, description } = site.seo;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

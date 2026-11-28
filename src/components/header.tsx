@@ -2,13 +2,6 @@ import { site } from "@/content/site";
 import { telHref } from "@/lib/contact";
 import { PhoneIcon } from "./icons";
 
-const links = [
-  { href: "#rooms", label: "Rooms" },
-  { href: "#temples", label: "Temples" },
-  { href: "#location", label: "Getting here" },
-  { href: "#contact", label: "Contact" },
-];
-
 export function Header() {
   return (
     <header
@@ -21,7 +14,7 @@ export function Header() {
         </a>
 
         <nav aria-label="Page sections" className="hidden items-center gap-8 font-medium whitespace-nowrap lg:flex">
-          {links.map((link) => (
+          {site.nav.map((link) => (
             <a key={link.href} href={link.href} className="opacity-85 transition-opacity hover:opacity-100">
               {link.label}
             </a>

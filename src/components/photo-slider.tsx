@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Photo } from "@/content/site";
-import { ChevronIcon } from "./icons";
+import { site, type Photo } from "@/content/site";
+import { ChevronIcon, PlayIcon } from "./icons";
 
 /** How long each photo stays on screen before the slider moves on. */
 const SLIDE_MS = 4500;
@@ -17,6 +17,8 @@ export function PhotoSlider({ photos }: { photos: readonly Photo[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false); // the guest pressed pause
   const [resting, setResting] = useState(false); // hovering, focused or touching
+  const [playing, setPlaying] = useState(false); // a video slide is playing
+  const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const touchStartX = useRef<number | null>(null);
   const thumbs = useRef<HTMLDivElement>(null);
   const count = photos.length;
@@ -31,6 +33,13 @@ export function PhotoSlider({ photos }: { photos: readonly Photo[] }) {
     return () => window.clearTimeout(timer);
   }, [running, index, count]);
 
+  // A video keeps playing (with sound) when its slide is hidden, so stop every video that is not on screen.
+  useEffect(() => {
+    videos.current.forEach((video, i) => {
+      if (video && i !== index && !video.paused) video.pause();
+    });
+  }, [index]);
+
   // Keep the active thumbnail in view without scrolling the page itself.
   useEffect(() => {
     const strip = thumbs.current;
@@ -44,7 +53,7 @@ export function PhotoSlider({ photos }: { photos: readonly Photo[] }) {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Photos of the guest house"
+      aria-label={site.slider.label}
       onMouseEnter={() => setResting(true)}
       onMouseLeave={() => setResting(false)}
       onFocus={() => setResting(true)}
@@ -87,6 +96,9 @@ export function PhotoSlider({ photos }: { photos: readonly Photo[] }) {
               <Image src={poster} alt="" fill sizes="20vw" className="scale-110 object-cover opacity-60 blur-2xl" />
               {photo.media.type === "video" ? (
                 <video
+                  ref={(node) => {
+                    videos.current[i] = node;
+                  }}
                   className="relative size-full object-contain"
                   src={photo.media.src}
                   poster={photo.media.poster}
@@ -94,7 +106,12 @@ export function PhotoSlider({ photos }: { photos: readonly Photo[] }) {
                   controls
                   playsInline
                   preload="none"
-                  onPlay={() => setPaused(true)}
+                  onPlay={() => {
+                    setPaused(true);
+                    setPlaying(true);
+                  }}
+                  onPause={() => setPlaying(false)}
+                  onEnded={() => setPlaying(false)}
                 />
               ) : (
                 <Image
@@ -112,7 +129,11 @@ export function PhotoSlider({ photos }: { photos: readonly Photo[] }) {
           );
         })}
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-pine-950/85 to-transparent px-5 pt-16 pb-5 text-white sm:px-7 sm:pb-6">
+        <div
+          className={`pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-pine-950/85 to-transparent px-5 pt-16 pb-5 text-white transition-opacity duration-300 sm:px-7 sm:pb-6 ${
+            playing ? "opacity-0" : "opacity-100"
+          }`}
+        >
           <p aria-live={running ? "off" : "polite"} className="flex items-baseline justify-between gap-4">
             <span className="font-display font-semibold tracking-tight text-lg sm:text-xl">{current.caption}</span>
             <span className="shrink-0 text-sm text-white/75 tabular-nums">
@@ -128,8 +149,8 @@ export function PhotoSlider({ photos }: { photos: readonly Photo[] }) {
           </div>
         </div>
 
-        <SliderButton label="Previous photo" side="left" onClick={() => go(index - 1)} />
-        <SliderButton label="Next photo" side="right" onClick={() => go(index + 1)} />
+        <SliderButton label={site.slider.previous} side="left" onClick={() => go(index - 1)} />
+        <SliderButton label={site.slider.next} side="right" onClick={() => go(index + 1)} />
 
         <button
           type="button"
@@ -137,7 +158,7 @@ export function PhotoSlider({ photos }: { photos: readonly Photo[] }) {
           aria-pressed={paused}
           className="absolute top-3 right-3 rounded-pill bg-pine-950/60 px-3.5 py-1.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-pine-950/85 sm:top-4 sm:right-4"
         >
-          {paused ? "Play" : "Pause"}
+          {paused ? site.slider.play : site.slider.pause}
         </button>
       </div>
 
@@ -149,13 +170,18 @@ export function PhotoSlider({ photos }: { photos: readonly Photo[] }) {
               key={photo.media.src}
               type="button"
               onClick={() => go(i)}
-              aria-label={`Show photo ${i + 1}: ${photo.caption}`}
+              aria-label={`${site.slider.showPhoto} ${i + 1}: ${photo.caption}`}
               aria-current={i === index}
               className={`relative aspect-4/3 w-20 shrink-0 overflow-hidden rounded-lg transition-opacity sm:w-28 ${
                 i === index ? "opacity-100 ring-2 ring-brass-500 ring-offset-2 ring-offset-mist" : "opacity-55 hover:opacity-100"
               }`}
             >
               <Image src={poster} alt="" fill sizes="112px" className="object-cover" />
+              {photo.media.type === "video" && (
+                <span className="absolute inset-0 grid place-items-center bg-pine-950/30 text-white">
+                  <PlayIcon className="size-5 drop-shadow" />
+                </span>
+              )}
             </button>
           );
         })}

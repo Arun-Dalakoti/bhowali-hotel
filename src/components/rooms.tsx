@@ -7,11 +7,8 @@ export function Rooms() {
   return (
     <section id="rooms" className="shell py-20 md:py-28">
       <div className="max-w-2xl">
-        <h2 className="font-display font-semibold tracking-tight text-4xl md:text-5xl">Rooms</h2>
-        <p className="mt-4 text-lg text-stone">
-          Simple rooms with a double bed and an attached bathroom, in the middle of Bhowali. Call or message us with
-          your dates and we will tell you which rooms are free and the price.
-        </p>
+        <h2 className="font-display font-semibold tracking-tight text-4xl md:text-5xl">{site.sections.rooms.title}</h2>
+        <p className="mt-4 text-lg text-stone">{site.sections.rooms.lead}</p>
       </div>
 
       <div className="mt-12">

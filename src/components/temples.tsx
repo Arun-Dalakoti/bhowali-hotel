@@ -6,11 +6,8 @@ export function Temples() {
     <section id="temples" className="bg-pine-900 py-20 text-white md:py-28">
       <div className="shell">
         <div className="max-w-2xl">
-          <h2 className="font-display font-semibold tracking-tight text-4xl md:text-5xl">Two temples, both a short drive away</h2>
-          <p className="mt-4 text-lg text-white/75">
-            Most of our guests come for darshan. From Bhowali you can reach either temple early, before the crowds, and
-            be back for lunch.
-          </p>
+          <h2 className="font-display font-semibold tracking-tight text-4xl md:text-5xl">{site.sections.temples.title}</h2>
+          <p className="mt-4 text-lg text-white/75">{site.sections.temples.lead}</p>
         </div>
 
         <div className="mt-14 flex flex-col gap-16 md:gap-24">

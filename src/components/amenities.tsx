@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 export function Amenities() {
   return (
     <section id="amenities" className="shell py-20 md:py-28">
-      <h2 className="max-w-2xl font-display font-semibold tracking-tight text-4xl md:text-5xl">What your stay includes</h2>
+      <h2 className="max-w-2xl font-display font-semibold tracking-tight text-4xl md:text-5xl">{site.sections.amenities.title}</h2>
 
       <dl className="mt-12 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
         {site.amenities.map((item) => (

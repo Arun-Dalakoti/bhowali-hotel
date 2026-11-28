@@ -6,14 +6,14 @@ export function RouteStrip({ className = "" }: { className?: string }) {
 
   return (
     <ol
-      aria-label="Distance from the guest house to each temple"
+      aria-label={site.routeStrip.label}
       className={`grid overflow-hidden rounded-card bg-pine-950/45 ring-1 ring-white/15 backdrop-blur-md md:grid-cols-3 ${className}`}
     >
       <Stop name={ghorakhal.name} distance={ghorakhal.distance} time={ghorakhal.time} />
       <li className="relative border-y border-white/15 bg-brass-400 px-5 py-4 text-pine-950 md:border-x md:border-y-0 md:px-6 md:py-5">
-        <p className="font-semibold">You stay here</p>
+        <p className="font-semibold">{site.routeStrip.here}</p>
         <p className="font-display font-semibold tracking-tight text-2xl leading-tight">{site.town}</p>
-        <p className="text-[0.95rem] text-pine-900/80">Between the two temples</p>
+        <p className="text-[0.95rem] text-pine-900/80">{site.routeStrip.between}</p>
       </li>
       <Stop name={kainchi.name} distance={kainchi.distance} time={kainchi.time} />
     </ol>

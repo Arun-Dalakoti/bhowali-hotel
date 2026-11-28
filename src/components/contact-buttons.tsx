@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { telHref, whatsappHref } from "@/lib/contact";
 import { ChatIcon, PhoneIcon } from "./icons";
 
@@ -19,7 +20,7 @@ const sizes: Record<Size, string> = {
 };
 
 /** Opens the phone dialler. */
-export function CallButton({ size = "md", label = "Call to book", className = "" }: Props) {
+export function CallButton({ size = "md", label = site.buttons.call, className = "" }: Props) {
   return (
     <a href={telHref} className={`${base} ${sizes[size]} bg-brass-400 hover:bg-brass-200 ${className}`}>
       <PhoneIcon />
@@ -31,7 +32,7 @@ export function CallButton({ size = "md", label = "Call to book", className = ""
 /** Opens a WhatsApp chat with a message already typed. */
 export function WhatsAppButton({
   size = "md",
-  label = "WhatsApp us",
+  label = site.buttons.whatsapp,
   message,
   className = "",
 }: Props & { message?: string }) {

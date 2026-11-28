@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { CallButton, WhatsAppButton } from "./contact-buttons";
 
 /** Phones only: Call and WhatsApp stay within thumb reach once the hero buttons scroll away. */
@@ -9,8 +10,8 @@ export function MobileActionBar() {
                  transition-[translate,visibility] duration-300 ease-settle
                  scrolled:visible scrolled:translate-y-0 md:hidden"
     >
-      <CallButton label="Call" />
-      <WhatsAppButton label="WhatsApp" />
+      <CallButton label={site.buttons.callShort} />
+      <WhatsAppButton label={site.buttons.whatsappShort} />
     </div>
   );
 }
