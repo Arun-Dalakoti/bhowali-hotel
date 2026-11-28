@@ -128,7 +128,7 @@ export const site = {
     title: `Stay in Bhowali. Kainchi Dham is ${km.kainchi}\u00a0km up the road.`,
     lead: "Clean, quiet rooms for families and devotees visiting Kainchi Dham and the Ghorakhal Golu Devta temple.",
     image: {
-      src: "/images/hero-kainchi.jpg",
+      src: "/images/hero-kainchi-wide.jpg",
       // Taller crop shown on phones.
       mobileSrc: "/images/hero-kainchi-mobile.jpg",
       alt: "Kainchi Dham's red and yellow temple and white shikhara, set among forested hills",
