@@ -19,7 +19,7 @@ const jsonLd = {
   name: site.name,
   url: site.url,
   telephone: site.phone.e164,
-  image: `${site.url}/images/og.jpg`,
+  image: `${site.url}/images/og-kainchi.jpg`,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address,

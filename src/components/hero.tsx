@@ -15,7 +15,7 @@ export function Hero() {
         fill
         preload
         sizes="100vw"
-        className="-z-20 object-cover object-[68%_50%] motion-safe:animate-settle md:hidden"
+        className="-z-20 object-cover object-[45%_50%] motion-safe:animate-settle md:hidden"
       />
       <Image
         src={hero.image.src}

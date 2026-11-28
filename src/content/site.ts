@@ -7,7 +7,12 @@ export type RoomMedia =
   // Ready for later: add a room video by using this shape instead of an image.
   | { type: "video"; src: string; poster: string; alt: string };
 
-/** Photo credit, required by Creative Commons licences. Leave as null for your own photos. */
+/**
+ * Photo credit, required by Creative Commons licences. Leave as null for your own photos.
+ * Kainchi Dham and Ghorakhal photos are public domain (CC0) from Wikimedia Commons, so no credit is needed:
+ * https://commons.wikimedia.org/wiki/File:Neeb_karoli_baba_temple_IMG_2025_05_17_15_16_31.jpg (Pushkar2016)
+ * https://commons.wikimedia.org/wiki/File:Golu_Ghorakhal.JPG (Ritesh Sagar)
+ */
 export type PhotoCredit = { text: string; href: string } | null;
 
 export type Photo = { caption: string; media: RoomMedia };
@@ -123,10 +128,10 @@ export const site = {
     title: `Stay in Bhowali. Kainchi Dham is ${km.kainchi}\u00a0km up the road.`,
     lead: "Clean, quiet rooms for families and devotees visiting Kainchi Dham and the Ghorakhal Golu Devta temple.",
     image: {
-      src: "/images/hero.jpg",
+      src: "/images/hero-kainchi.jpg",
       // Taller crop shown on phones.
-      mobileSrc: "/images/hero-mobile.jpg",
-      alt: "Kainchi Dham ashram and its red and yellow temple, set among forested hills",
+      mobileSrc: "/images/hero-kainchi-mobile.jpg",
+      alt: "Kainchi Dham's red and yellow temple and white shikhara, set among forested hills",
     },
   },
 
@@ -198,7 +203,7 @@ export const site = {
       name: "Kainchi Dham",
       nameHindi: "कैंची धाम",
       distance: `About ${km.kainchi} km from the guest house`,
-      image: { src: "/images/kainchi-dham.jpg", alt: "Devotees in the courtyard of Kainchi Dham, beside the red and yellow temple" },
+      image: { src: "/images/kainchi-dham-temple.jpg", alt: "The red and yellow temple of Kainchi Dham among trees, with the ashram buildings behind" },
       // For a Wikimedia Commons photo: { text: "Photo: Author name, CC BY-SA 4.0", href: "<the photo's Commons page>" }
       credit: null as PhotoCredit,
       body: "The ashram of Neem Karoli Baba stands on the Nainital to Almora road, a short drive from Bhowali. Devotees come all year, and in very large numbers for the annual bhandara on 15 June.",
@@ -208,7 +213,7 @@ export const site = {
       name: "Ghorakhal Golu Devta temple",
       nameHindi: "घोड़ाखाल गोलू देवता मंदिर",
       distance: `About ${km.ghorakhal} km from the guest house`,
-      image: { src: "/images/ghorakhal-bells.jpg", alt: "Pillars covered in thousands of brass bells and red chunris at the Ghorakhal Golu Devta temple" },
+      image: { src: "/images/ghorakhal-shrine.jpg", alt: "The Golu Devta shrine at Ghorakhal, with brass bells at the entrance and a devotee praying" },
       credit: null as PhotoCredit,
       body: "Golu Devta is worshipped across Kumaon as the god of justice. Devotees leave written petitions here and tie a bell when a wish is granted, which is why the temple is covered in thousands of bells.",
       tip: "An easy visit before breakfast or on your way back from Kainchi Dham.",

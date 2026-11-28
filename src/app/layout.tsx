@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     url: "/",
     siteName: site.name,
     locale: "en_IN",
-    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: site.hero.image.alt }],
+    images: [{ url: "/images/og-kainchi.jpg", width: 1200, height: 630, alt: site.hero.image.alt }],
   },
   robots: site.launched ? { index: true, follow: true } : { index: false, follow: false },
   formatDetection: { telephone: true },
